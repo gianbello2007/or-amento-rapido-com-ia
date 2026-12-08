@@ -1,0 +1,18 @@
+# Dados que não vão para o GitHub:
+# catálogo completo com quantidades e preços
+dados/privado/
+# orçamentos salvos (pedidos de clientes)
+dados/historico/
+# planilhas geradas
+planilhas/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Segredos
+.env
+.streamlit/secrets.toml

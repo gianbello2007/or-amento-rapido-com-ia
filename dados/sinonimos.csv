@@ -1,0 +1,84 @@
+﻿termo;significa;observacao
+disj;disjuntor;Abreviação do catálogo e dos clientes
+cx;caixa;
+cx.;caixa;
+mold;moldada;Caixa moldada (disjuntor)
+resist;resistencia;
+res;resistencia;
+int;interruptor;Cuidado: em 'INT.' do catálogo também pode ser 'interno'
+inter;interruptor;Como o cliente fala
+lamp;lampada;
+conj;conjunto;
+abrac;abracadeira;
+paraf;parafuso;
+porc;porcelana;
+brasf;brasfort;Marca
+distr;distribuicao;
+sup;suporte;
+horiz;horizontal;
+vert;vertical;
+tom;tomada;
+bot;botao;
+impul;impulsao;
+plugue;plug;
+pct;pacote;
+pc;peca;
+pcs;peca;
+pç;peca;
+termo-retratil;termo retratil;
+espaguete;spaguete;Como o cliente fala
+biv;bivolt;
+bf;frio 6500k;Luz branca fria
+bq;quente 3000k;Luz branca quente
+pt;preto;
+pto;preto;
+preta;preto;
+br;branco;
+bc;branco;
+bco;branco;
+branca;branco;
+vm;vermelho;
+verm;vermelho;
+vermelha;vermelho;
+vd;verde;
+az;azul;
+am;amarelo;
+amarela;amarelo;
+cz;cinza;
+1p;unipolar;Disjuntor 1P
+mono;unipolar;
+monopolar;unipolar;
+unip;unipolar;
+2p;bipolar;Regra da loja: 2P = bipolar
+bip;bipolar;
+3p;tripolar;Regra da loja: 3P = tripolar
+trip;tripolar;
+4p;tetrapolar;
+fio;cabo;Cliente costuma dizer fio para cabo flexível
+cabinho;cabo;
+enforca gato;abracadeira nylon;Gíria para abraçadeira de nylon
+abracadeira de nylon;abracadeira nylon;
+eletroduto corrugado;conduite corrugado;
+mangueira corrugada;conduite corrugado;
+bocal;soquete;
+contatora;contator;
+idr;dr diferencial residual;
+diferencial;dr diferencial residual;
+sinalizador;sinaleiro;
+olho de boi;sinaleiro;Sinaleiro de painel
+botoeira;botao;
+soq;soquete;
+condul;condulete;
+alum;aluminio;
+lorenz;lorenzetti;Marca
+tram;tramontina;Marca
+dig;digital;
+eletro;eletronico;
+plast;plastico;
+prof;profissional;
+sob;sobrepor;
+emb;embutir;
+conect;conector;
+fluor;fluorescente;
+sobr;sobrepor;
+termo retratil;termo-retratil;
