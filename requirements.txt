@@ -1,0 +1,9 @@
+# Bibliotecas dos dois aplicativos. Instale com:
+#   python -m pip install -r requirements.txt
+anthropic>=2.18      # IA (Claude): lê fotos/PDF e escolhe os códigos
+streamlit>=1.50      # telas dos aplicativos
+pandas>=2.0          # relatórios de vendas e planilhas
+openpyxl>=3.1        # Excel
+pillow>=10.0         # fotos do pedido
+rapidfuzz>=3.0       # busca tolerante a erros de digitação
+pytest>=8.0          # testes (opcional)
