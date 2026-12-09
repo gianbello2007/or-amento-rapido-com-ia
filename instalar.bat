@@ -8,41 +8,42 @@ echo  Instalando os aplicativos de orcamento
 echo ============================================================
 echo.
 
-rem 1. Achar um Python 3.10 ou mais novo. Primeiro o lancador "py" do
-rem    instalador oficial, depois o "python" do PATH.
+rem As bibliotecas so tem pacote pronto para Python 3.11 a 3.14, 64 bits.
+rem Procura um desses: primeiro pelo lancador "py", depois o "python" do PATH.
 set "PY="
-py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
-if not errorlevel 1 set "PY=py -3"
-if not defined PY (
-    python -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
-    if not errorlevel 1 set "PY=python"
-)
-if not defined PY (
-    echo [ERRO] Nao encontrei o Python 3.10 ou mais novo.
-    echo Instale pelo site https://www.python.org/downloads/
-    echo e marque a opcao "Add python.exe to PATH" na primeira tela.
-    goto erro
-)
-echo Python encontrado:
-%PY% -c "import sys; print('  ', sys.executable, sys.version.split()[0])"
-echo.
-
-rem 2. Criar um ambiente so deste projeto (pasta .venv), com pip proprio.
-if exist ".venv\Scripts\python.exe" (
-    ".venv\Scripts\python.exe" -m pip --version >nul 2>nul
-    if errorlevel 1 (
-        echo O ambiente .venv antigo esta sem pip. Recriando...
-        rmdir /s /q ".venv"
+for %%V in (3.13 3.12 3.14 3.11) do (
+    if not defined PY (
+        py -%%V "scripts\checar_python.py" >nul 2>nul && set "PY=py -%%V"
     )
 )
+if not defined PY (
+    python "scripts\checar_python.py" >nul 2>nul && set "PY=python"
+)
+if not defined PY goto sem_python
+
+echo Python escolhido:
+%PY% "scripts\checar_python.py"
+echo.
+
+rem Ambiente so deste projeto (pasta .venv). Se ja existe mas foi criado
+rem com um Python que nao serve (ou sem pip), apaga e cria de novo.
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" "scripts\checar_python.py" >nul 2>nul || goto refazer_venv
+    ".venv\Scripts\python.exe" -m pip --version >nul 2>nul || goto refazer_venv
+)
+goto criar_venv
+
+:refazer_venv
+echo O ambiente .venv antigo nao serve. Apagando e criando de novo...
+rmdir /s /q ".venv"
+
+:criar_venv
 if not exist ".venv\Scripts\python.exe" (
     echo Criando o ambiente do projeto em .venv ...
     %PY% -m venv ".venv"
     if errorlevel 1 (
         echo [ERRO] Nao consegui criar o ambiente com este Python.
-        echo Instale o Python pelo site https://www.python.org/downloads/
-        echo e rode este instalar.bat de novo.
-        goto erro
+        goto instalar_python
     )
 )
 ".venv\Scripts\python.exe" -m pip --version >nul 2>nul
@@ -51,20 +52,20 @@ if errorlevel 1 (
     ".venv\Scripts\python.exe" -m ensurepip --upgrade
     if errorlevel 1 (
         echo [ERRO] Este Python veio sem o pip.
-        echo Instale o Python pelo site https://www.python.org/downloads/
-        echo apague a pasta .venv e rode este instalar.bat de novo.
-        goto erro
+        rmdir /s /q ".venv"
+        goto instalar_python
     )
 )
 
-rem 3. Instalar as bibliotecas.
 echo.
 echo Instalando as bibliotecas (pode levar alguns minutos)...
 ".venv\Scripts\python.exe" -m pip install --upgrade pip
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
+".venv\Scripts\python.exe" -m pip install --only-binary=:all: -r requirements.txt
 if errorlevel 1 (
+    echo.
     echo [ERRO] A instalacao das bibliotecas falhou. Veja a mensagem acima.
-    goto erro
+    echo Se falar em "no matching distribution", o Python nao e compativel:
+    goto instalar_python
 )
 
 echo.
@@ -82,7 +83,20 @@ echo.
 pause
 exit /b 0
 
-:erro
+:sem_python
+echo [ERRO] Nao encontrei um Python compativel. Encontrei:
+py --version >nul 2>nul && py "scripts\checar_python.py"
+python --version >nul 2>nul && python "scripts\checar_python.py"
+echo.
+
+:instalar_python
+echo ------------------------------------------------------------
+echo  Instale o Python 3.13 de 64 bits:
+echo    https://www.python.org/downloads/windows/
+echo    escolha "Windows installer (64-bit)" do Python 3.13
+echo    e marque "Add python.exe to PATH" na primeira tela.
+echo  Depois rode este instalar.bat de novo.
+echo ------------------------------------------------------------
 echo.
 pause
 exit /b 1
