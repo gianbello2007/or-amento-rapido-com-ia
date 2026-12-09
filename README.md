@@ -15,8 +15,8 @@ O jeito antigo (Projeto do Claude com as instruções e os CSV) continua funcion
 
 ## Instalação (uma vez)
 
-1. Instale o Python 3.10 ou mais novo pelo site [python.org](https://www.python.org/downloads/) (marque "Add python.exe to PATH" na primeira tela).
-2. Dê dois cliques em `instalar.bat`. Ele cria um ambiente Python só deste projeto (pasta `.venv`) e instala as bibliotecas nele, sem mexer em outros programas do computador.
+1. Instale o **Python 3.13 de 64 bits** pelo site [python.org](https://www.python.org/downloads/windows/) ("Windows installer (64-bit)"; marque "Add python.exe to PATH" na primeira tela). Servem as versões 3.11 a 3.14 de 64 bits: em outras (32 bits, 3.15...) as bibliotecas não têm pacote pronto e a instalação falha pedindo um compilador.
+2. Dê dois cliques em `instalar.bat`. Ele procura um Python compatível, cria um ambiente só deste projeto (pasta `.venv`) e instala as bibliotecas nele, sem mexer em outros programas do computador.
 3. Para usar a IA, crie uma chave em [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) e coloque na variável de ambiente `ANTHROPIC_API_KEY`. No Windows, procure "Editar as variáveis de ambiente para sua conta". Depois feche e abra os aplicativos de novo. (No Mac ou Linux também dá para entrar sem chave com `ant auth login`.)
 
 Sem a IA configurada os aplicativos funcionam do mesmo jeito com pedidos em texto, usando só a busca local. Fotos e PDF precisam da IA.
