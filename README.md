@@ -15,11 +15,13 @@ O jeito antigo (Projeto do Claude com as instruções e os CSV) continua funcion
 
 ## Instalação (uma vez)
 
-1. Instale o Python 3.10 ou mais novo (no Windows, marque "Add Python to PATH").
-2. Dê dois cliques em `instalar.bat` (ou rode `python -m pip install -r requirements.txt`).
-3. Para usar a IA: rode uma vez `ant auth login` (entra com a conta do Console da Anthropic, sem precisar criar chave), ou defina a variável de ambiente `ANTHROPIC_API_KEY` com uma chave do Console.
+1. Instale o Python 3.10 ou mais novo pelo site [python.org](https://www.python.org/downloads/) (marque "Add python.exe to PATH" na primeira tela).
+2. Dê dois cliques em `instalar.bat`. Ele cria um ambiente Python só deste projeto (pasta `.venv`) e instala as bibliotecas nele, sem mexer em outros programas do computador.
+3. Para usar a IA, crie uma chave em [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) e coloque na variável de ambiente `ANTHROPIC_API_KEY`. No Windows, procure "Editar as variáveis de ambiente para sua conta". Depois feche e abra os aplicativos de novo. (No Mac ou Linux também dá para entrar sem chave com `ant auth login`.)
 
 Sem a IA configurada os aplicativos funcionam do mesmo jeito com pedidos em texto, usando só a busca local. Fotos e PDF precisam da IA.
+
+Se o `instalar.bat` der erro, apague a pasta `.venv` e rode de novo. Fora do Windows: `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` e `.venv/bin/python -m streamlit run app_orcamento.py`.
 
 ## Aplicativo de orçamento
 

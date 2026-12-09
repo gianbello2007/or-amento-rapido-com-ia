@@ -35,7 +35,10 @@ def ia_configurada() -> bool:
         return True
     if os.environ.get("ANTHROPIC_PROFILE"):
         return True
-    return (Path.home() / ".config" / "anthropic").exists()
+    pastas = [Path.home() / ".config" / "anthropic"]
+    if os.environ.get("APPDATA"):                       # Windows
+        pastas.append(Path(os.environ["APPDATA"]) / "Anthropic")
+    return any(p.exists() for p in pastas)
 
 
 def criar_cliente():
