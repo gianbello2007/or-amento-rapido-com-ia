@@ -11,6 +11,8 @@ O projeto tem **dois aplicativos** em Python:
 | **Orçamento** (`app_orcamento.py`) | Só monta o orçamento: cole o pedido ou envie a foto, confira a tabela, copie a lista `código;quantidade` e baixe o Excel. | `abrir_orcamento.bat` |
 | **Manutenção** (`app_manutencao.py`) | Deixa as buscas e as planilhas mais precisas: testa a busca, transforma correções em regras, edita regras e sinônimos, gera o catálogo novo a partir do relatório de vendas, pede à IA termos de busca e gera a planilha mestre em Excel. | `abrir_manutencao.bat` |
 
+Também há um **app Android** (pasta [`android/`](android/README.md)) com a montagem dos orçamentos, as configurações e o aprimoramento da IA, das regras e da precisão, tudo no celular.
+
 O jeito antigo (Projeto do Claude com as instruções e os CSV) continua funcionando: veja [Usar no Projeto do Claude](#usar-no-projeto-do-claude).
 
 ## Instalação (uma vez)
@@ -72,6 +74,7 @@ Confiança:
 | `app_orcamento.py` | Aplicativo de orçamento. |
 | `app_manutencao.py` | Aplicativo de manutenção. |
 | `orcamento_ia/` | O código compartilhado: leitura do pedido, busca, IA, montagem, Excel e manutenção. |
+| `android/` | O app Android (Kotlin). Veja [android/README.md](android/README.md). |
 | `instrucoes_do_projeto.txt` | O "manual" da IA para usar no Projeto do Claude. |
 | `dados/catalogo_loja.csv` | Produtos vendidos, do mais vendido para o menos vendido (só código e descrição). |
 | `dados/regras_da_loja.csv` | Como a loja interpreta os pedidos (apelidos, trocas de marca, padrões). As regras valem mais que o catálogo. |

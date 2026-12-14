@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raio amarelo sobre uma folha de orçamento -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M36,28h28l10,10v42a2,2 0,0 1,-2 2H36a2,2 0,0 1,-2 -2V30a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#FFDCE3F0" android:pathData="M64,28v10h10z" />
+    <path android:fillColor="#FFC9D3E6" android:pathData="M40,44h14v3H40zM40,51h10v3H40zM40,58h12v3H40zM40,65h9v3H40z" />
+    <path android:fillColor="#FFFFC21A" android:strokeColor="#FF1F3A6E" android:strokeWidth="1.5"
+        android:pathData="M66,40L52,60h9l-4,16 15,-22h-9z" />
+</vector>
