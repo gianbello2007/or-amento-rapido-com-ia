@@ -32,6 +32,7 @@ from .arquivos import (
 from .busca import Indice, codigos_da_regra, preparar
 from .historico import Correcao
 from .ia import pedir_json
+from .planilhas import Tabela, ler_tabelas, tabela_de
 from .texto import normalizar, sem_acento
 
 # --------------------------------------------------------------------------- #
@@ -46,26 +47,13 @@ APELIDOS_COLUNAS = {
 }
 
 
-def ler_relatorio(dados: bytes, nome: str):
-    """Lê o relatório de vendas (xlsx, xls ou csv) em um DataFrame."""
-    import pandas as pd
-
-    ext = Path(nome).suffix.lower()
-    if ext in (".csv", ".txt"):
-        for codificacao in ("utf-8-sig", "cp1252", "latin-1"):
-            try:
-                texto = dados.decode(codificacao)
-                break
-            except UnicodeDecodeError:
-                continue
-        primeira = texto.split("\n", 1)[0]
-        separador = max([";", "\t", ","], key=primeira.count)
-        tabela = pd.read_csv(io.StringIO(texto), sep=separador, dtype=str)
-    else:
-        tabela = pd.read_excel(io.BytesIO(dados), dtype=str)
-    tabela = tabela.dropna(how="all").dropna(axis=1, how="all")
-    tabela.columns = [str(c).strip() for c in tabela.columns]
-    return tabela
+def ler_relatorio(dados: bytes, nome: str) -> Tabela:
+    """Lê o relatório de vendas (.xlsx ou .csv). Usa a primeira aba com dados."""
+    for linhas in ler_tabelas(dados, nome).values():
+        tabela = tabela_de(linhas)
+        if tabela.colunas:
+            return tabela
+    return Tabela([], [])
 
 
 def _chave_coluna(nome: str) -> str:
@@ -99,7 +87,7 @@ def detectar_colunas(colunas: list[str]) -> dict[str, str | None]:
     return resultado
 
 
-def catalogo_do_relatorio(tabela, colunas: dict[str, str | None]) -> list[Produto]:
+def catalogo_do_relatorio(tabela: Tabela, colunas: dict[str, str | None]) -> list[Produto]:
     """Agrupa o relatório por código, soma as quantidades e ordena do mais vendido."""
     col_cod, col_desc = colunas.get("codigo"), colunas.get("descricao")
     if not col_cod or not col_desc:
@@ -107,22 +95,22 @@ def catalogo_do_relatorio(tabela, colunas: dict[str, str | None]) -> list[Produt
     col_qtd, col_total, col_preco = colunas.get("quantidade"), colunas.get("valor_total"), colunas.get("preco")
 
     grupos: dict[str, dict] = {}
-    for _, linha in tabela.iterrows():
-        codigo = str(linha.get(col_cod, "") or "").strip()
+    for linha in tabela.linhas:
+        codigo = str(tabela.valor(linha, col_cod) or "").strip()
         if codigo.endswith(".0"):
             codigo = codigo[:-2]
-        descricao = str(linha.get(col_desc, "") or "").strip()
+        descricao = str(tabela.valor(linha, col_desc) or "").strip()
         if not codigo or codigo.lower() == "nan" or not descricao or descricao.lower() == "nan":
             continue
         g = grupos.setdefault(codigo, {"descricao": descricao, "qtd": 0.0, "total": 0.0,
                                        "precos": [], "linhas": 0})
         g["linhas"] += 1
-        qtd = para_numero(linha.get(col_qtd)) if col_qtd else None
+        qtd = para_numero(tabela.valor(linha, col_qtd)) if col_qtd else None
         g["qtd"] += qtd if qtd is not None else (0 if col_qtd else 1)
-        total = para_numero(linha.get(col_total)) if col_total else None
+        total = para_numero(tabela.valor(linha, col_total)) if col_total else None
         if total is not None:
             g["total"] += total
-        preco = para_numero(linha.get(col_preco)) if col_preco else None
+        preco = para_numero(tabela.valor(linha, col_preco)) if col_preco else None
         if preco is not None:
             g["precos"].append(preco)
 

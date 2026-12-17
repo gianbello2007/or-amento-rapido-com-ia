@@ -39,3 +39,9 @@ class ClienteFalso:
 @pytest.fixture
 def cliente_falso():
     return ClienteFalso
+
+
+@pytest.fixture(autouse=True)
+def preferencias_isoladas(tmp_path, monkeypatch):
+    """Cada teste usa uma pasta de preferências vazia (nunca a do usuário)."""
+    monkeypatch.setenv("ORCAMENTO_PREFERENCIAS", str(tmp_path / "preferencias"))

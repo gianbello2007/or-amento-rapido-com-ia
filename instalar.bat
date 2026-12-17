@@ -8,10 +8,10 @@ echo  Instalando os aplicativos de orcamento
 echo ============================================================
 echo.
 
-rem As bibliotecas so tem pacote pronto para Python 3.11 a 3.14, 64 bits.
+rem Serve o Python 3.10 a 3.14, de 32 ou 64 bits (Windows 32 bits tambem).
 rem Procura um desses: primeiro pelo lancador "py", depois o "python" do PATH.
 set "PY="
-for %%V in (3.13 3.12 3.14 3.11) do (
+for %%V in (3.13 3.12 3.14 3.11 3.10) do (
     if not defined PY (
         py -%%V "scripts\checar_python.py" >nul 2>nul && set "PY=py -%%V"
     )
@@ -75,9 +75,7 @@ echo ============================================================
 echo.
 echo Para usar a IA (ler fotos e escolher melhor os codigos):
 echo   1. Crie uma chave em https://platform.claude.com/settings/keys
-echo   2. No Windows, procure "Editar as variaveis de ambiente para sua conta"
-echo      e crie a variavel ANTHROPIC_API_KEY com a chave.
-echo   3. Feche e abra os aplicativos de novo.
+echo   2. Abra um dos aplicativos, clique em "Chave da IA..." e cole a chave.
 echo Sem a chave, os aplicativos funcionam so com pedidos em texto.
 echo.
 pause
@@ -91,10 +89,12 @@ echo.
 
 :instalar_python
 echo ------------------------------------------------------------
-echo  Instale o Python 3.13 de 64 bits:
+echo  Instale o Python 3.13:
 echo    https://www.python.org/downloads/windows/
-echo    escolha "Windows installer (64-bit)" do Python 3.13
-echo    e marque "Add python.exe to PATH" na primeira tela.
+echo    Windows de 64 bits: "Windows installer (64-bit)"
+echo    Windows de 32 bits: "Windows installer (32-bit)"
+echo    Na primeira tela, marque "Add python.exe to PATH".
+echo    (Windows 8.1: use o Python 3.12. Windows 7 nao e suportado.)
 echo  Depois rode este instalar.bat de novo.
 echo ------------------------------------------------------------
 echo.

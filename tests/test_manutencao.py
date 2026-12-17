@@ -1,6 +1,5 @@
 import io
 
-import pandas as pd
 
 from orcamento_ia import historico
 from orcamento_ia.arquivos import Base, Produto, Regra, TesteBusca
@@ -31,7 +30,7 @@ def _relatorio_csv() -> bytes:
 
 def test_catalogo_a_partir_do_relatorio():
     tabela = ler_relatorio(_relatorio_csv(), "vendas.csv")
-    colunas = detectar_colunas(list(tabela.columns))
+    colunas = detectar_colunas(tabela.colunas)
     assert colunas["codigo"] == "Cód. Produto"
     assert colunas["descricao"] == "Descrição"
     assert colunas["quantidade"] == "Qtde"
@@ -42,11 +41,17 @@ def test_catalogo_a_partir_do_relatorio():
 
 
 def test_relatorio_excel():
+    from openpyxl import Workbook
+
+    livro = Workbook()
+    livro.active.append(["Relatório de vendas"])          # título antes do cabeçalho
+    livro.active.append(["Codigo", "Descricao", "Quantidade"])
+    livro.active.append([1, "A", 3])
+    livro.active.append([2, "B", 9])
     buffer = io.BytesIO()
-    pd.DataFrame({"Codigo": [1, 2], "Descricao": ["A", "B"], "Quantidade": [3, 9]}).to_excel(
-        buffer, index=False)
+    livro.save(buffer)
     tabela = ler_relatorio(buffer.getvalue(), "vendas.xlsx")
-    produtos = catalogo_do_relatorio(tabela, detectar_colunas(list(tabela.columns)))
+    produtos = catalogo_do_relatorio(tabela, detectar_colunas(tabela.colunas))
     assert [p.codigo for p in produtos] == ["2", "1"]
 
 
