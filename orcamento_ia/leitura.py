@@ -16,7 +16,7 @@ TIPOS_IMAGEM = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"
                 ".gif": "image/gif", ".webp": "image/webp"}
 CONVERTER_PARA_PNG = {".bmp", ".tif", ".tiff", ".jfif", ".heic", ".heif"}
 TIPOS_TEXTO = {".txt", ".csv", ".tsv", ".md"}
-TIPOS_PLANILHA = {".xlsx", ".xlsm", ".xls", ".ods"}
+TIPOS_PLANILHA = {".xlsx", ".xlsm", ".xls", ".ods"}   # .xls/.ods: pede para salvar como .xlsx
 
 LADO_MAXIMO = 2000            # pixels
 LIMITE_BYTES = 4_500_000      # abaixo dos 5 MB da API
@@ -111,16 +111,12 @@ def preparar_imagem(dados: bytes, media_type: str | None) -> tuple[str, bytes]:
 
 def planilha_para_texto(dados: bytes, ext: str = ".xlsx") -> str:
     """Planilha do cliente -> texto (uma linha por linha da planilha)."""
-    import pandas as pd
+    from .planilhas import ler_tabelas
 
     if ext == ".csv":
         return _decodificar(dados)
-    abas = pd.read_excel(io.BytesIO(dados), sheet_name=None, header=None, dtype=str)
     partes = []
-    for nome, tabela in abas.items():
-        tabela = tabela.dropna(how="all").dropna(axis=1, how="all").fillna("")
-        if tabela.empty:
-            continue
-        linhas = ["\t".join(str(v).strip() for v in linha) for linha in tabela.itertuples(index=False)]
-        partes.append(f"[Aba {nome}]\n" + "\n".join(linhas))
+    for nome, linhas in ler_tabelas(dados, "planilha" + ext).items():
+        if linhas:
+            partes.append(f"[Aba {nome}]\n" + "\n".join("\t".join(l) for l in linhas))
     return "\n\n".join(partes)

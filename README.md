@@ -11,25 +11,27 @@ O projeto tem **dois aplicativos** em Python:
 | **Orçamento** (`app_orcamento.py`) | Só monta o orçamento: cole o pedido ou envie a foto, confira a tabela, copie a lista `código;quantidade` e baixe o Excel. | `abrir_orcamento.bat` |
 | **Manutenção** (`app_manutencao.py`) | Deixa as buscas e as planilhas mais precisas: testa a busca, transforma correções em regras, edita regras e sinônimos, gera o catálogo novo a partir do relatório de vendas, pede à IA termos de busca e gera a planilha mestre em Excel. | `abrir_manutencao.bat` |
 
+Também há um **app Android** (pasta [`android/`](android/README.md)) com a montagem dos orçamentos, as configurações e o aprimoramento da IA, das regras e da precisão, tudo no celular.
+
 O jeito antigo (Projeto do Claude com as instruções e os CSV) continua funcionando: veja [Usar no Projeto do Claude](#usar-no-projeto-do-claude).
 
 ## Instalação (uma vez)
 
-1. Instale o **Python 3.13 de 64 bits** pelo site [python.org](https://www.python.org/downloads/windows/) ("Windows installer (64-bit)"; marque "Add python.exe to PATH" na primeira tela). Servem as versões 3.11 a 3.14 de 64 bits: em outras (32 bits, 3.15...) as bibliotecas não têm pacote pronto e a instalação falha pedindo um compilador.
+1. Instale o **Python 3.13** pelo site [python.org](https://www.python.org/downloads/windows/): em Windows de 64 bits, "Windows installer (64-bit)"; em **Windows de 32 bits**, "Windows installer (32-bit)". Na primeira tela, marque "Add python.exe to PATH". Servem as versões 3.10 a 3.14, de 32 ou 64 bits (no Windows 8.1, use o Python 3.12; o Windows 7 não é suportado).
 2. Dê dois cliques em `instalar.bat`. Ele procura um Python compatível, cria um ambiente só deste projeto (pasta `.venv`) e instala as bibliotecas nele, sem mexer em outros programas do computador.
-3. Para usar a IA, crie uma chave em [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) e coloque na variável de ambiente `ANTHROPIC_API_KEY`. No Windows, procure "Editar as variáveis de ambiente para sua conta". Depois feche e abra os aplicativos de novo. (No Mac ou Linux também dá para entrar sem chave com `ant auth login`.)
+3. Para usar a IA, crie uma chave em [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys), abra um dos aplicativos, clique em **Chave da IA...** e cole a chave. Ela fica guardada só no seu computador (no Windows, protegida pela sua conta de usuário), em `%APPDATA%\OrcamentoRapido`. Ali também se escolhe o modelo e o capricho da IA.
 
 Sem a IA configurada os aplicativos funcionam do mesmo jeito com pedidos em texto, usando só a busca local. Fotos e PDF precisam da IA.
 
-Se o `instalar.bat` der erro, apague a pasta `.venv` e rode de novo. Fora do Windows: `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` e `.venv/bin/python -m streamlit run app_orcamento.py`.
+Os aplicativos são janelas normais do Windows (Tkinter, que já vem com o Python): não precisam de navegador e funcionam em computadores de 32 e de 64 bits. Se o `instalar.bat` der erro, apague a pasta `.venv` e rode de novo. Fora do Windows: `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt` e `.venv/bin/python app_orcamento.py`.
 
 ## Aplicativo de orçamento
 
-1. Abra com `abrir_orcamento.bat` (abre no navegador em `http://localhost:8501`).
-2. Cole o pedido e/ou envie as fotos, prints, PDF ou planilha do cliente.
-3. Clique em **Montar orçamento**.
-4. Confira as linhas 🟠 **Conferir** e 🔴 **Não achei**. Para corrigir, troque o código ou a quantidade direto na tabela. A descrição é atualizada e código que não existe no catálogo aparece em vermelho.
-5. Copie a lista **Para digitar no sistema** ou baixe o Excel.
+1. Abra com `abrir_orcamento.bat`.
+2. Cole o pedido e/ou anexe as fotos, PDF ou planilha do cliente. Prints copiados (Win+Shift+S, foto do WhatsApp Web) entram com **Ctrl+V** no campo do pedido ou com o botão **Colar print**.
+3. Clique em **Montar orçamento** (ou Ctrl+Enter).
+4. Confira as linhas laranja (**Conferir**) e vermelhas (**Não achei**). Para corrigir, dê dois cliques no item: troque o código (com os candidatos da busca e uma busca no catálogo) ou a quantidade.
+5. Copie a lista **Para digitar no sistema** ou salve o Excel.
 6. Clique em **Salvar no histórico**: é assim que o sistema aprende com as suas correções.
 
 Como ele monta:
@@ -72,6 +74,7 @@ Confiança:
 | `app_orcamento.py` | Aplicativo de orçamento. |
 | `app_manutencao.py` | Aplicativo de manutenção. |
 | `orcamento_ia/` | O código compartilhado: leitura do pedido, busca, IA, montagem, Excel e manutenção. |
+| `android/` | O app Android (Kotlin). Veja [android/README.md](android/README.md). |
 | `instrucoes_do_projeto.txt` | O "manual" da IA para usar no Projeto do Claude. |
 | `dados/catalogo_loja.csv` | Produtos vendidos, do mais vendido para o menos vendido (só código e descrição). |
 | `dados/regras_da_loja.csv` | Como a loja interpreta os pedidos (apelidos, trocas de marca, padrões). As regras valem mais que o catálogo. |
